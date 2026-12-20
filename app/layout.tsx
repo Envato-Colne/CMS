@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+
+import { cn } from "@/lib/utils";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { AppSidebar } from "./_components/app-sidebar";
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,11 +25,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
+    <SidebarProvider  >
+      <html
+        lang="en"
+        className={cn("h-full bg-background text-white", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      >
+
+        <body className="min-h-full flex flex-col">
+          <AppSidebar />
+          <SidebarTrigger />
+          <div className="w-full h-dvh flex justify-center items-center mx-8 max-sm:mx-0" >
+            {children}
+          </div>
+        </body>
+      </html >
+    </SidebarProvider>
   );
 }
